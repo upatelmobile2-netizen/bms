@@ -1,0 +1,385 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attendance Dashboard</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #eef2fa;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+/* Main Mobile Screen */
+.attendance-app {
+    width: 100%;
+    max-width: 420px;
+    min-height: 680px;
+    background: #ffffff;
+    border: 2px solid #142b65;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+/* Header */
+.header {
+    height: 68px;
+    background: linear-gradient(120deg, #0750b8, #00378e);
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 0 18px;
+    gap: 20px;
+}
+
+.back-btn {
+    font-size: 28px;
+    cursor: pointer;
+    font-weight: 300;
+}
+
+.header h2 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Main Content */
+.content {
+    padding: 12px;
+}
+
+/* Month Selector */
+.month-selector {
+    background: #f0f3fb;
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+    color: #101b3e;
+    margin-bottom: 12px;
+}
+
+/* Circular Attendance Chart */
+.chart-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 0 12px;
+}
+
+.chart {
+    width: 135px;
+    height: 135px;
+    border-radius: 50%;
+    background: conic-gradient(
+        #19c94d 0deg 331.2deg,
+        #ffb4b4 331.2deg 360deg
+    );
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.chart::before {
+    content: "";
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    background: white;
+    border-radius: 50%;
+}
+
+.chart-text {
+    position: relative;
+    text-align: center;
+    color: #101b3e;
+}
+
+.chart-text h1 {
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.chart-text p {
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+/* Attendance Details */
+.stats {
+    max-width: 165px;
+    margin: 0 auto;
+    padding: 0 0 14px;
+}
+
+.stat-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 9px 0;
+    font-size: 14px;
+    color: #142044;
+}
+
+.stat-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dot {
+    height: 11px;
+    width: 11px;
+    border-radius: 50%;
+}
+
+.green { background: #16ca4d; }
+.red { background: #ff353d; }
+.blue { background: #b2c2e6; }
+
+.stat-row strong {
+    font-size: 14px;
+}
+
+/* Divider */
+.divider {
+    height: 1px;
+    background: #dce4f4;
+    margin: 0 0 14px;
+}
+
+/* Calendar */
+.calendar-title {
+    font-size: 14px;
+    color: #101b3e;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.calendar {
+    width: 100%;
+}
+
+.weekdays,
+.dates {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    text-align: center;
+}
+
+.weekdays {
+    background: #f5f7fc;
+    border: 1px solid #e5eafa;
+    border-radius: 9px;
+    padding: 7px 0;
+    margin-bottom: 7px;
+}
+
+.weekdays div {
+    font-size: 12px;
+    font-weight: 600;
+    color: #111a37;
+}
+
+.dates {
+    row-gap: 8px;
+}
+
+.date {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: auto;
+    font-size: 12px;
+    font-weight: 600;
+    color: #101b3e;
+}
+
+.present {
+    background: #b8efc5;
+}
+
+.absent {
+    background: #ffbfc2;
+}
+
+.selected {
+    background: #0755d5;
+    color: white;
+}
+
+.empty {
+    visibility: hidden;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    body {
+        padding: 0;
+        align-items: flex-start;
+        background: white;
+    }
+
+    .attendance-app {
+        max-width: 100%;
+        min-height: 100vh;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+    }
+
+    .header {
+        height: 68px;
+    }
+
+    .content {
+        padding: 12px;
+    }
+
+    .chart {
+        width: 135px;
+        height: 135px;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+    .attendance-app {
+        max-width: 400px;
+    }
+}
+
+@media (min-width: 769px) {
+    .attendance-app {
+        max-width: 420px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="attendance-app">
+
+    <!-- Header -->
+    <header class="header">
+        <span class="back-btn">&#8592;</span>
+        <h2>Attendance</h2>
+    </header>
+
+    <main class="content">
+
+        <!-- Month -->
+        <div class="month-selector">
+            November 2026 &nbsp;⌄
+        </div>
+
+        <!-- Attendance Chart -->
+        <section class="chart-section">
+            <div class="chart">
+                <div class="chart-text">
+                    <h1>92%</h1>
+                    <p>Present</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats">
+
+            <div class="stat-row">
+                <div class="stat-name">
+                    <span class="dot green"></span>
+                    <span>Present</span>
+                </div>
+                <strong>23</strong>
+            </div>
+
+            <div class="stat-row">
+                <div class="stat-name">
+                    <span class="dot red"></span>
+                    <span>Absent</span>
+                </div>
+                <strong>2</strong>
+            </div>
+
+            <div class="stat-row">
+                <div class="stat-name">
+                    <span class="dot blue"></span>
+                    <span>Total</span>
+                </div>
+                <strong>25</strong>
+            </div>
+
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Calendar -->
+        <section class="calendar-section">
+
+            <h3 class="calendar-title">
+                Attendance Calendar
+            </h3>
+
+            <div class="calendar">
+
+                <div class="weekdays">
+                    <div>Su</div>
+                    <div>Mo</div>
+                    <div>Tu</div>
+                    <div>We</div>
+                    <div>Th</div>
+                    <div>Fr</div>
+                    <div>Sa</div>
+                </div>
+
+                <div class="dates">
+
+                    <div class="date present">22</div>
+                    <div class="date present">23</div>
+                    <div class="date present">24</div>
+                    <div class="date present">25</div>
+                    <div class="date selected">26</div>
+                    <div class="date">27</div>
+                    <div class="date">28</div>
+
+                    <div class="date">29</div>
+                    <div class="date">30</div>
+                    <div class="date">1</div>
+                    <div class="date">2</div>
+                    <div class="date">3</div>
+                    <div class="date">4</div>
+                    <div class="date">5</div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

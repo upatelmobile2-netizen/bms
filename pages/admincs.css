@@ -1,0 +1,394 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eaf2ff;
+    color: #071b58;
+}
+
+.phone {
+    width: 100%;
+    max-width: 390px;
+    min-height: 100vh;
+    margin: auto;
+    background: #f4f8ff;
+    overflow: hidden;
+    position: relative;
+    padding-bottom: 65px;
+}
+
+.top-header {
+    height: 75px;
+    background: linear-gradient(120deg, #073aaf, #0864e9);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+}
+
+.header-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: white;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+}
+
+.header-user h3 {
+    font-size: 16px;
+}
+
+.header-user p {
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.header-icons {
+    font-size: 22px;
+    display: flex;
+    gap: 15px;
+}
+
+.logo-area {
+    text-align: center;
+    padding: 25px 10px 12px;
+    background: linear-gradient(140deg, #d7ebff, #ffffff);
+}
+
+.logo {
+    font-size: 75px;
+    margin-bottom: 5px;
+}
+
+.school-name {
+    font-size: 25px;
+    font-weight: 900;
+    line-height: 1.1;
+    color: #071b58;
+}
+
+.tagline {
+    color: #0753bd;
+    font-weight: bold;
+    margin-top: 6px;
+}
+
+.blue-heading {
+    background: linear-gradient(90deg, #073ba9, #1268ed);
+    color: white;
+    padding: 10px 25px;
+    border-radius: 25px;
+    display: inline-block;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.login-card {
+    background: white;
+    margin: 5px 15px 15px;
+    padding: 18px 14px;
+    border-radius: 25px;
+    box-shadow: 0 3px 12px #b8cde8;
+}
+
+.login-title {
+    text-align: center;
+    font-size: 19px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.login-subtitle {
+    text-align: center;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.input-box {
+    height: 42px;
+    border: 1px solid #b9cce9;
+    border-radius: 13px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    gap: 12px;
+}
+
+.input-box span {
+    font-size: 19px;
+    color: #0756cf;
+}
+
+.input-box input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 14px;
+    background: transparent;
+}
+
+.remember {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin: 12px 0;
+}
+
+.login-btn {
+    background: linear-gradient(90deg, #0750c5, #0643b0);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    height: 43px;
+    width: 100%;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.secure {
+    text-align: center;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.school-building {
+    height: 95px;
+    margin-top: 12px;
+    background: linear-gradient(#9bd3ff, #e5f4ff);
+    display: grid;
+    place-items: center;
+    font-size: 65px;
+    border-radius: 10px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 12px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid #cbdcf4;
+    border-radius: 15px;
+    padding: 12px 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 2px 5px #dce7f5;
+    min-height: 65px;
+}
+
+.stat-icon {
+    font-size: 28px;
+}
+
+.stat-card p {
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.stat-card h2 {
+    font-size: 20px;
+    margin-top: 2px;
+}
+
+.banner {
+    margin: 0 10px;
+    min-height: 80px;
+    background: linear-gradient(110deg, #0753c5, #00348e);
+    border-radius: 12px;
+    color: white;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 8px;
+}
+
+.banner-building {
+    font-size: 48px;
+}
+
+.banner-text {
+    font-family: cursive;
+    font-size: 16px;
+    font-weight: bold;
+    font-style: italic;
+}
+
+.section-title {
+    margin: 10px 12px;
+    background: #073fae;
+    color: white;
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 15px;
+}
+
+.quick-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 0 12px;
+}
+
+.quick-card {
+    background: white;
+    border: 1px solid #c8d9f1;
+    border-radius: 14px;
+    text-align: center;
+    padding: 12px 5px;
+    min-height: 70px;
+    box-shadow: 0 2px 5px #dce7f5;
+}
+
+.quick-card .icon {
+    font-size: 24px;
+}
+
+.quick-card h4 {
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+.quick-card p {
+    font-size: 10px;
+}
+
+.menu-list {
+    padding: 5px 10px;
+}
+
+.menu-item {
+    background: white;
+    border: 1px solid #d1def0;
+    border-radius: 14px;
+    min-height: 49px;
+    margin-bottom: 7px;
+    display: flex;
+    align-items: center;
+    padding: 5px 10px;
+    gap: 12px;
+    box-shadow: 0 2px 5px #e1eafa;
+}
+
+.menu-icon {
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+    background: #0759d8;
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+    flex-shrink: 0;
+}
+
+.menu-info {
+    flex: 1;
+}
+
+.menu-info h4 {
+    font-size: 13px;
+    margin-bottom: 3px;
+}
+
+.menu-info p {
+    font-size: 11px;
+}
+
+.arrow {
+    color: #0753bd;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    max-width: 390px;
+    height: 57px;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid #cbd9ed;
+    z-index: 10;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: #172b59;
+    text-align: center;
+    font-size: 10px;
+    font-weight: bold;
+    flex: 1;
+}
+
+.nav-item span {
+    display: block;
+    font-size: 20px;
+    margin-bottom: 2px;
+}
+
+.nav-item.active {
+    color: #0759dc;
+}
+
+.nav-item.active span {
+    background: #0759dc;
+    color: white;
+    border-radius: 15px;
+    padding: 4px 12px;
+    display: inline-block;
+}
+
+.back-header {
+    height: 65px;
+    background: linear-gradient(100deg, #0645b8, #0865e9);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 17px;
+}
+
+.back-header h3 {
+    font-size: 17px;
+}
+
+@media (min-width: 500px) {
+    body {
+        padding: 20px;
+    }
+
+    .phone {
+        border: 5px solid #142b58;
+        border-radius: 25px;
+        min-height: 850px;
+    }
+
+    .bottom-nav {
+        position: absolute;
+        bottom: 0;
+        border-radius: 0 0 20px 20px;
+    }
+}
