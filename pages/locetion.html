@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transport Tracking</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #e9edf5;
+    font-family: Arial, sans-serif;
+    padding: 15px;
+}
+
+/* Mobile Screen */
+
+.phone {
+    width: 100%;
+    max-width: 390px;
+    height: min(780px, 92vh);
+    min-height: 480px;
+    background: white;
+    border: 3px solid #102c61;
+    border-radius: 25px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+/* Header */
+
+.header {
+    height: 48px;
+    background: linear-gradient(120deg, #124baf, #07358c);
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 0 17px;
+    gap: 25px;
+}
+
+.back {
+    font-size: 27px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.header h2 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Map */
+
+.map {
+    height: calc(100% - 48px);
+    position: relative;
+    overflow: hidden;
+    background-color: #f1f0e9;
+    background-image:
+      linear-gradient(45deg, transparent 46%, #ffffff 47%, #ffffff 49%, transparent 50%),
+      linear-gradient(-35deg, transparent 46%, #ffffff 47%, #ffffff 49%, transparent 50%),
+      linear-gradient(90deg, transparent 48%, #d8e8c9 49%, #d8e8c9 58%, transparent 59%);
+    background-size: 110px 95px, 130px 110px, 190px 170px;
+}
+
+/* Map roads */
+
+.road {
+    position: absolute;
+    background: #fff;
+    height: 9px;
+    width: 150%;
+    opacity: .9;
+    border: 1px solid #e4e4df;
+}
+
+.road.one {
+    top: 37%;
+    left: -20%;
+    transform: rotate(45deg);
+}
+
+.road.two {
+    top: 60%;
+    left: -15%;
+    transform: rotate(-40deg);
+}
+
+.road.three {
+    top: 15%;
+    left: -10%;
+    transform: rotate(-15deg);
+}
+
+.road.four {
+    top: 78%;
+    left: -10%;
+    transform: rotate(12deg);
+}
+
+/* Green map areas */
+
+.park {
+    position: absolute;
+    background: #dcebc9;
+    border-radius: 20px;
+    opacity: .8;
+}
+
+.park.one {
+    width: 120px;
+    height: 115px;
+    top: 8%;
+    left: -25px;
+    transform: rotate(-20deg);
+}
+
+.park.two {
+    width: 100px;
+    height: 140px;
+    bottom: 12%;
+    left: 20px;
+    transform: rotate(25deg);
+}
+
+/* Bus Route */
+
+.route {
+    position: absolute;
+    width: 4px;
+    height: 270px;
+    background: #0875ff;
+    top: 17%;
+    left: 57%;
+    transform: rotate(55deg);
+    transform-origin: top;
+    border-radius: 10px;
+    box-shadow: 0 0 2px white;
+}
+
+/* Bus Location */
+
+.bus {
+    position: absolute;
+    top: 29%;
+    left: 48%;
+    transform: rotate(-15deg);
+    font-size: clamp(35px, 11vw, 48px);
+    filter: drop-shadow(2px 3px 2px rgba(0,0,0,.2));
+    z-index: 2;
+}
+
+/* Location marker */
+
+.marker {
+    position: absolute;
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    background: #0875ff;
+    border: 5px solid white;
+    box-shadow: 0 2px 8px #aaa;
+    bottom: 27%;
+    left: 32%;
+    z-index: 3;
+}
+
+.route-point {
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    border-radius: 3px;
+    background: #0875ff;
+    border: 3px solid white;
+    top: 33%;
+    right: 16%;
+    z-index: 2;
+}
+
+/* Bus Information Popup */
+
+.bus-info {
+    position: absolute;
+    top: 6%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 80%;
+    background: white;
+    border-radius: 12px;
+    padding: 12px 16px;
+    box-shadow: 0 3px 10px rgba(0,0,0,.18);
+    z-index: 5;
+    color: #101b36;
+}
+
+.bus-info::after {
+    content: "";
+    position: absolute;
+    bottom: -9px;
+    left: 45%;
+    width: 17px;
+    height: 17px;
+    background: white;
+    transform: rotate(45deg);
+}
+
+.bus-info h3 {
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.bus-info p {
+    font-size: 13px;
+}
+
+/* Bottom Arrival Card */
+
+.arrival-card {
+    position: absolute;
+    bottom: 12px;
+    left: 5%;
+    width: 90%;
+    min-height: 75px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px rgba(0,0,0,.17);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 18px;
+    z-index: 5;
+}
+
+.bus-icon {
+    width: 38px;
+    height: 42px;
+    background: #edf3ff;
+    color: #073eaa;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+}
+
+.arrival-text p {
+    font-size: 13px;
+    color: #17213b;
+    margin-bottom: 3px;
+}
+
+.arrival-text h2 {
+    font-size: 17px;
+    color: #10234c;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+    body {
+        padding: 8px;
+        background: white;
+    }
+
+    .phone {
+        max-width: 100%;
+        height: 94dvh;
+        min-height: 420px;
+        border-radius: 22px;
+    }
+
+    .header {
+        height: 48px;
+    }
+
+    .bus-info {
+        padding: 10px 14px;
+    }
+
+    .arrival-card {
+        bottom: 12px;
+    }
+}
+
+@media (max-height: 550px) {
+    .phone {
+        height: 95vh;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+
+    <!-- Header -->
+    <div class="header">
+        <span class="back">‹</span>
+        <h2>Transport Tracking</h2>
+    </div>
+
+    <!-- Map -->
+    <div class="map">
+
+        <div class="park one"></div>
+        <div class="park two"></div>
+
+        <div class="road one"></div>
+        <div class="road two"></div>
+        <div class="road three"></div>
+        <div class="road four"></div>
+
+        <!-- Route -->
+        <div class="route"></div>
+
+        <!-- Route Point -->
+        <div class="route-point"></div>
+
+        <!-- Bus -->
+        <div class="bus">🚌</div>
+
+        <!-- Location -->
+        <div class="marker"></div>
+
+        <!-- Bus Info -->
+        <div class="bus-info">
+            <h3>Bus No. 1</h3>
+            <p>Near Main Road</p>
+        </div>
+
+        <!-- Arrival Card -->
+        <div class="arrival-card">
+
+            <div class="bus-icon">
+                <span>🚌</span>
+            </div>
+
+            <div class="arrival-text">
+                <p>Arriving in</p>
+                <h2>12 min</h2>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

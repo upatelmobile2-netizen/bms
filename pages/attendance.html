@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attendance Dashboard</title>
+
+<style>
+:root {
+    --bg: #eef2f6;
+    --surface: #ffffff;
+    --surface-subtle: #f8fafc;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --accent: #1e3a8a;
+    --accent-soft: #eff6ff;
+    --p-bg: #dcfce7;
+    --p-border: #86efac;
+    --p-ink: #15803d;
+    --a-bg: #fee2e2;
+    --a-border: #fca5a5;
+    --a-ink: #b91c1c;
+    --radius-lg: 20px;
+    --radius-md: 12px;
+    --radius-sm: 10px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 20px 12px;
+}
+
+.attendance-app {
+    width: 100%;
+    max-width: 420px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+}
+
+/* Header */
+.header {
+    height: 58px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+}
+
+.back-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-subtle);
+    color: var(--ink);
+    font-size: 18px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.back-btn:hover {
+    background: #f1f5f9;
+}
+
+.header h2 {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.header-space {
+    width: 36px;
+}
+
+/* Main Content */
+.content {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Month Selector */
+.month-select {
+    width: 100%;
+    height: 42px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    outline: none;
+    cursor: pointer;
+}
+
+.month-select:focus {
+    border-color: var(--accent);
+    background: var(--surface);
+}
+
+/* Overview Card */
+.overview-card {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.chart {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    background: conic-gradient(
+        var(--p-ink) 0deg 331.2deg,
+        var(--a-bg) 331.2deg 360deg
+    );
+    display: grid;
+    place-items: center;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.chart::before {
+    content: "";
+    position: absolute;
+    width: 88px;
+    height: 88px;
+    background: var(--surface-subtle);
+    border-radius: 50%;
+}
+
+.chart-text {
+    position: relative;
+    text-align: center;
+    color: var(--ink);
+}
+
+.chart-text h1 {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+}
+
+.chart-text p {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+/* Attendance Details */
+.stats {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.stat-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--ink);
+}
+
+.stat-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.dot {
+    height: 9px;
+    width: 9px;
+    border-radius: 50%;
+}
+
+.green { background: var(--p-ink); }
+.red { background: var(--a-ink); }
+.blue { background: var(--accent); }
+
+.stat-row strong {
+    font-size: 14px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Calendar */
+.calendar-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 14px;
+}
+
+.calendar-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.calendar-title {
+    font-size: 13px;
+    color: var(--ink);
+    font-weight: 700;
+}
+
+.legend {
+    display: flex;
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.weekdays,
+.dates {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    text-align: center;
+    gap: 6px;
+}
+
+.weekdays {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 0;
+    margin-bottom: 8px;
+}
+
+.weekdays div {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.date {
+    height: 36px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    transition: transform 0.12s ease;
+}
+
+.date:active {
+    transform: scale(0.95);
+}
+
+.date.present {
+    background: var(--p-bg);
+    border-color: var(--p-border);
+    color: var(--p-ink);
+}
+
+.date.absent {
+    background: var(--a-bg);
+    border-color: var(--a-border);
+    color: var(--a-ink);
+}
+
+.date.selected {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+}
+
+.note {
+    margin-top: 10px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 0;
+        background: var(--surface);
+    }
+
+    .attendance-app {
+        max-width: none;
+        min-height: 100vh;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="attendance-app">
+
+    <!-- Header -->
+    <header class="header">
+        <button type="button" class="back-btn" aria-label="Go back" onclick="history.back()">&#8592;</button>
+        <h2>Attendance</h2>
+        <div class="header-space"></div>
+    </header>
+
+    <main class="content">
+
+        <!-- Month -->
+        <select class="month-select" id="monthSelect" aria-label="Select Month">
+            <option value="nov" selected>November 2026</option>
+            <option value="dec">December 2026</option>
+        </select>
+
+        <!-- Overview -->
+        <section class="overview-card">
+            <div class="chart" id="chartRing">
+                <div class="chart-text">
+                    <h1 id="pctText">92%</h1>
+                    <p>Present</p>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-row">
+                    <div class="stat-name"><span class="dot green"></span>Present</div>
+                    <strong id="presentVal">23</strong>
+                </div>
+
+                <div class="stat-row">
+                    <div class="stat-name"><span class="dot red"></span>Absent</div>
+                    <strong id="absentVal">2</strong>
+                </div>
+
+                <div class="stat-row">
+                    <div class="stat-name"><span class="dot blue"></span>Total</div>
+                    <strong id="totalVal">25</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calendar -->
+        <section class="calendar-section">
+            <div class="calendar-head">
+                <h3 class="calendar-title">Attendance Calendar</h3>
+                <div class="legend">
+                    <span><i class="dot green"></i>P</span>
+                    <span><i class="dot red"></i>A</span>
+                </div>
+            </div>
+
+            <div class="calendar">
+                <div class="weekdays">
+                    <div>Su</div>
+                    <div>Mo</div>
+                    <div>Tu</div>
+                    <div>We</div>
+                    <div>Th</div>
+                    <div>Fr</div>
+                    <div>Sa</div>
+                </div>
+
+                <div class="dates" id="datesGrid">
+                    <button type="button" class="date present">22</button>
+                    <button type="button" class="date present">23</button>
+                    <button type="button" class="date present">24</button>
+                    <button type="button" class="date present">25</button>
+                    <button type="button" class="date absent selected">26</button>
+                    <button type="button" class="date present">27</button>
+                    <button type="button" class="date present">28</button>
+
+                    <button type="button" class="date present">29</button>
+                    <button type="button" class="date present">30</button>
+                    <button type="button" class="date present">1</button>
+                    <button type="button" class="date present">2</button>
+                    <button type="button" class="date absent">3</button>
+                    <button type="button" class="date present">4</button>
+                    <button type="button" class="date present">5</button>
+                </div>
+            </div>
+
+            <p class="note">Demo: Tap any date to toggle Present / Absent and update chart.</p>
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+const dateButtons = Array.from(document.querySelectorAll('#datesGrid .date'));
+const presentVal = document.getElementById('presentVal');
+const absentVal = document.getElementById('absentVal');
+const totalVal = document.getElementById('totalVal');
+const pctText = document.getElementById('pctText');
+const chartRing = document.getElementById('chartRing');
+
+function syncStats() {
+    const present = dateButtons.filter(b => b.classList.contains('present')).length;
+    const absent = dateButtons.filter(b => b.classList.contains('absent')).length;
+    const total = present + absent;
+    const pct = total ? Math.round((present / total) * 100) : 0;
+    const deg = total ? (present / total) * 360 : 0;
+
+    presentVal.textContent = present;
+    absentVal.textContent = absent;
+    totalVal.textContent = total;
+    pctText.textContent = `${pct}%`;
+    chartRing.style.background = `conic-gradient(var(--p-ink) 0deg ${deg}deg, var(--a-bg) ${deg}deg 360deg)`;
+}
+
+dateButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+        dateButtons.forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+
+        if (btn.classList.contains('present')) {
+            btn.classList.remove('present');
+            btn.classList.add('absent');
+        } else {
+            btn.classList.remove('absent');
+            btn.classList.add('present');
+        }
+        syncStats();
+    });
+});
+
+syncStats();
+</script>
+
+</body>
+</html>

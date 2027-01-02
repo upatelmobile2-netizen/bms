@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Results | Bharat Mata School</title>
+    <link rel="stylesheet" href="result.css">
+</head>
+
+<body>
+
+    <div class="results-container">
+
+        <!-- HEADER -->
+        <header class="results-header">
+            <a href="parent-dashboard.html" class="back-btn" aria-label="Back to dashboard">
+                &#8592;
+            </a>
+
+            <h2>Exam Results</h2>
+
+            <div class="header-space"></div>
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main class="results-content">
+
+            <!-- EXAM SELECT -->
+            <div class="exam-select-box">
+                <select id="examSelect" aria-label="Select Exam">
+                    <option value="half">Half Yearly Exam (2026-27)</option>
+                    <option value="unit">Unit Test (2026-27)</option>
+                    <option value="annual">Annual Exam (2026-27)</option>
+                </select>
+            </div>
+
+            <!-- OVERALL MARKS -->
+            <section class="overall-card">
+                <div class="overall-decoration">
+                    <div class="overall-info">
+                        <h1 id="overallScore">83%</h1>
+                        <p>Overall Marks</p>
+                    </div>
+                    <span class="grade-pill" id="gradePill">Grade A</span>
+                </div>
+            </section>
+
+            <!-- SUBJECT RESULTS -->
+            <section class="subjects-section" id="subjectsList">
+                <div class="subject-item" data-subject="mathematics">
+                    <div class="subject-heading">
+                        <h3>Mathematics</h3>
+                        <span class="score-text">92%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill mathematics" style="width: 92%;"></div>
+                    </div>
+                </div>
+
+                <div class="subject-item" data-subject="science">
+                    <div class="subject-heading">
+                        <h3>Science</h3>
+                        <span class="score-text">78%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill science" style="width: 78%;"></div>
+                    </div>
+                </div>
+
+                <div class="subject-item" data-subject="english">
+                    <div class="subject-heading">
+                        <h3>English</h3>
+                        <span class="score-text">85%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill english" style="width: 85%;"></div>
+                    </div>
+                </div>
+
+                <div class="subject-item" data-subject="social">
+                    <div class="subject-heading">
+                        <h3>Social Science</h3>
+                        <span class="score-text">80%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill social" style="width: 80%;"></div>
+                    </div>
+                </div>
+
+                <div class="subject-item" data-subject="hindi">
+                    <div class="subject-heading">
+                        <h3>Hindi</h3>
+                        <span class="score-text">88%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill hindi" style="width: 88%;"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FULL REPORT BUTTON -->
+            <button class="report-btn" type="button" onclick="window.print()">
+                View Full Report
+            </button>
+
+        </main>
+
+    </div>
+
+    <script>
+        const examData = {
+            half: {
+                overall: 83,
+                grade: "Grade A",
+                subjects: {
+                    mathematics: 92,
+                    science: 78,
+                    english: 85,
+                    social: 80,
+                    hindi: 88
+                }
+            },
+            unit: {
+                overall: 80,
+                grade: "Grade A",
+                subjects: {
+                    mathematics: 86,
+                    science: 74,
+                    english: 82,
+                    social: 79,
+                    hindi: 81
+                }
+            },
+            annual: {
+                overall: 87,
+                grade: "Grade A+",
+                subjects: {
+                    mathematics: 95,
+                    science: 84,
+                    english: 88,
+                    social: 83,
+                    hindi: 85
+                }
+            }
+        };
+
+        const examSelect = document.getElementById("examSelect");
+        const overallScore = document.getElementById("overallScore");
+        const gradePill = document.getElementById("gradePill");
+
+        examSelect.addEventListener("change", () => {
+            const record = examData[examSelect.value];
+            if (!record) return;
+
+            overallScore.textContent = `${record.overall}%`;
+            gradePill.textContent = record.grade;
+
+            Object.entries(record.subjects).forEach(([key, value]) => {
+                const item = document.querySelector(`.subject-item[data-subject="${key}"]`);
+                if (!item) return;
+                item.querySelector(".score-text").textContent = `${value}%`;
+                item.querySelector(".progress-fill").style.width = `${value}%`;
+            });
+        });
+    </script>
+
+</body>
+
+</html>

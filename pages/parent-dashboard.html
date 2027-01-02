@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parent Dashboard | Ram School</title>
+<style>
+:root {
+    --bg: #eef2f6;
+    --surface: #ffffff;
+    --subtle: #f8fafc;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --accent: #1e3a8a;
+    --accent-soft: #eff6ff;
+    --ok-bg: #dcfce7;
+    --ok-ink: #15803d;
+    --warn-bg: #fef3c7;
+    --warn-ink: #b45309;
+    --radius-lg: 20px;
+    --radius-md: 12px;
+    --radius-sm: 10px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 20px 12px;
+}
+
+.app {
+    width: 100%;
+    max-width: 420px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    padding-bottom: 72px;
+    position: relative;
+}
+
+/* Header */
+.header {
+    padding: 14px 16px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.user {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-sm);
+    background: var(--accent-soft);
+    border: 1px solid #bfdbfe;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+}
+
+.user h3 {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.user p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--subtle);
+    color: var(--ink);
+    text-decoration: none;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+}
+
+/* Content */
+.content {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.student-card {
+    background: var(--subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 13px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.student-card strong {
+    display: block;
+    font-size: 14px;
+}
+
+.student-card small {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.pill-ok {
+    background: var(--ok-bg);
+    color: var(--ok-ink);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.stat-card {
+    background: var(--subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.stat-card:hover {
+    border-color: #94a3b8;
+    background: var(--surface);
+}
+
+.stat-card small {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.stat-card strong {
+    font-size: 18px;
+    font-variant-numeric: tabular-nums;
+}
+
+.bar {
+    height: 5px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 2px;
+}
+
+.bar > span {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    border-radius: 999px;
+}
+
+.bus-banner {
+    background: var(--accent-soft);
+    border: 1px solid #bfdbfe;
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    text-decoration: none;
+    color: var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.bus-banner strong {
+    display: block;
+    font-size: 13.5px;
+}
+
+.bus-banner span {
+    font-size: 11.5px;
+    color: var(--muted);
+}
+
+.bus-cta {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+}
+
+.section-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.quick-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.quick-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 13px;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.quick-card:hover {
+    border-color: #94a3b8;
+    background: var(--subtle);
+}
+
+.quick-card .icon {
+    font-size: 20px;
+}
+
+.quick-card h4 {
+    font-size: 13.5px;
+    font-weight: 700;
+}
+
+.quick-card p {
+    font-size: 11.5px;
+    color: var(--muted);
+}
+
+.notice-box {
+    background: var(--subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.notice-box strong {
+    font-size: 13px;
+}
+
+.notice-box p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+}
+
+/* Bottom Nav */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 420px;
+    height: 64px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: center;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.nav-item.active {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+@media (max-width: 480px) {
+    body { padding: 0; background: var(--surface); }
+    .app { max-width: none; min-height: 100vh; border: none; border-radius: 0; box-shadow: none; }
+    .bottom-nav { max-width: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+    <header class="header">
+        <div class="user">
+            <div class="avatar" aria-hidden="true">👪</div>
+            <div>
+                <h3>Hello, Parent</h3>
+                <p>Ram School</p>
+            </div>
+        </div>
+        <a href="more.html" class="icon-btn" aria-label="Notifications and More">🔔</a>
+    </header>
+
+    <main class="content">
+        <section class="student-card">
+            <div>
+                <strong>Rohan Tiwari</strong>
+                <small>Class 6 - B &bull; Roll No. 18</small>
+            </div>
+            <span class="pill-ok">Present Today</span>
+        </section>
+
+        <section class="stats-grid">
+            <a href="attendance.html" class="stat-card">
+                <small>Attendance</small>
+                <strong>92%</strong>
+                <div class="bar"><span style="width: 92%;"></span></div>
+            </a>
+            <a href="homework.html" class="stat-card">
+                <small>Pending Homework</small>
+                <strong>2 Tasks</strong>
+                <div class="bar"><span style="width: 40%;"></span></div>
+            </a>
+            <a href="results.html" class="stat-card">
+                <small>Last Term Grade</small>
+                <strong>A (88%)</strong>
+                <div class="bar"><span style="width: 88%;"></span></div>
+            </a>
+            <a href="fees.html" class="stat-card">
+                <small>Fee Status</small>
+                <strong style="color:var(--warn-ink)">Due Soon</strong>
+                <div class="bar"><span style="width: 75%;"></span></div>
+            </a>
+        </section>
+
+        <a href="more.html" class="bus-banner">
+            <div>
+                <strong>🚌 Bus #12 &bull; Live Tracking</strong>
+                <span>Near Vijay Nagar Square &bull; ETA 8 min</span>
+            </div>
+            <span class="bus-cta">Track &rarr;</span>
+        </a>
+
+        <h3 class="section-title">Quick Actions</h3>
+
+        <section class="quick-grid">
+            <a href="attendance.html" class="quick-card">
+                <div class="icon">✅</div>
+                <h4>Attendance</h4>
+                <p>Calendar &amp; summary</p>
+            </a>
+            <a href="homework.html" class="quick-card">
+                <div class="icon">📘</div>
+                <h4>Homework</h4>
+                <p>Daily assignments</p>
+            </a>
+            <a href="results.html" class="quick-card">
+                <div class="icon">🏆</div>
+                <h4>Results</h4>
+                <p>Marks &amp; report card</p>
+            </a>
+            <a href="fees.html" class="quick-card">
+                <div class="icon">💳</div>
+                <h4>Fees</h4>
+                <p>Dues &amp; receipts</p>
+            </a>
+            <a href="parent-feedback.html" class="quick-card">
+                <div class="icon">💬</div>
+                <h4>Feedback</h4>
+                <p>Complaints &amp; reviews</p>
+            </a>
+            <a href="more.html" class="quick-card">
+                <div class="icon">🔔</div>
+                <h4>Alerts &amp; Bus</h4>
+                <p>Preferences &amp; map</p>
+            </a>
+        </section>
+
+        <section class="notice-box">
+            <strong>Latest Circular</strong>
+            <p>PTM scheduled for Saturday, 10:00 AM. Carry student ID card.</p>
+        </section>
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="parent-dashboard.html" class="nav-item active"><span>🏠</span>Home</a>
+        <a href="attendance.html" class="nav-item"><span>✅</span>Attendance</a>
+        <a href="results.html" class="nav-item"><span>🏆</span>Results</a>
+        <a href="more.html" class="nav-item"><span>☰</span>More</a>
+    </nav>
+</div>
+
+<script src="student-mascot.js"></script>
+</body>
+</html>

@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parent Complaints &amp; Reviews | Ram School</title>
+<style>
+:root {
+    --bg: #eef2f6;
+    --surface: #ffffff;
+    --subtle: #f8fafc;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --accent: #1e3a8a;
+    --accent-soft: #eff6ff;
+    --ok-bg: #dcfce7;
+    --ok-ink: #15803d;
+    --warn-bg: #fee2e2;
+    --warn-ink: #b91c1c;
+    --star: #d97706;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 20px 12px;
+}
+
+.app {
+    width: 100%;
+    max-width: 440px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    padding-bottom: 72px;
+    position: relative;
+}
+
+.header {
+    height: 58px;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.back {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--subtle);
+    color: var(--ink);
+    text-decoration: none;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+}
+
+.header h2 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.add-btn {
+    height: 34px;
+    padding: 0 11px;
+    border-radius: 9px;
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.content {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.sum {
+    background: var(--subtle);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 8px;
+    text-align: center;
+}
+
+.sum small {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+.sum strong {
+    display: block;
+    font-size: 17px;
+    margin-top: 3px;
+    font-variant-numeric: tabular-nums;
+}
+
+.tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    background: var(--subtle);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 4px;
+}
+
+.tab {
+    height: 34px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tab.active {
+    background: var(--surface);
+    color: var(--accent);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.search {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--subtle);
+    font-size: 13px;
+    outline: none;
+}
+
+.search:focus {
+    border-color: var(--accent);
+    background: var(--surface);
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px 14px;
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.card-top strong {
+    font-size: 14px;
+    display: block;
+}
+
+.card-top small {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.pill.complaint {
+    background: var(--warn-bg);
+    color: var(--warn-ink);
+}
+
+.pill.resolved {
+    background: var(--ok-bg);
+    color: var(--ok-ink);
+}
+
+.pill.review {
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+
+.message {
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink);
+}
+
+.card-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.stars {
+    color: var(--star);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.resolve-btn {
+    border: 1px solid var(--border);
+    background: var(--subtle);
+    color: var(--ink);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.resolve-btn:hover {
+    border-color: #94a3b8;
+}
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 30;
+}
+
+.modal-backdrop.open {
+    display: flex;
+}
+
+.sheet {
+    width: 100%;
+    max-width: 440px;
+    background: var(--surface);
+    border-radius: 20px 20px 0 0;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sheet input,
+.sheet select,
+.sheet textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+    background: var(--subtle);
+    outline: none;
+}
+
+.sheet-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.sheet-actions button {
+    flex: 1;
+    height: 38px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-cancel {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+}
+
+.btn-save {
+    border: none;
+    background: var(--accent);
+    color: #fff;
+}
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 440px;
+    height: 62px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: center;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-size: 10.5px;
+    font-weight: 500;
+}
+
+.nav-item.active {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+@media (max-width: 480px) {
+    body { padding: 0; background: var(--surface); }
+    .app { max-width: none; min-height: 100vh; border: none; border-radius: 0; box-shadow: none; }
+    .bottom-nav { max-width: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+    <header class="header">
+        <a href="admindasbord.html" class="back" aria-label="Back to Admin Dashboard">&#8592;</a>
+        <h2>Parent Feedback</h2>
+        <button type="button" class="add-btn" id="openModal">+ Add</button>
+    </header>
+
+    <main class="content">
+        <section class="summary">
+            <div class="sum">
+                <small>Open Complaints</small>
+                <strong id="openCount" style="color:var(--warn-ink)">0</strong>
+            </div>
+            <div class="sum">
+                <small>Good Reviews</small>
+                <strong id="reviewCount" style="color:var(--ok-ink)">0</strong>
+            </div>
+            <div class="sum">
+                <small>Avg Rating</small>
+                <strong id="avgRating">0.0</strong>
+            </div>
+        </section>
+
+        <div class="tabs" id="tabs">
+            <button type="button" class="tab active" data-type="all">All</button>
+            <button type="button" class="tab" data-type="complaint">Complaints</button>
+            <button type="button" class="tab" data-type="review">Good Reviews</button>
+        </div>
+
+        <input id="searchInput" class="search" type="text" placeholder="Search parent, student class, topic...">
+
+        <section class="list" id="feedbackList"></section>
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="admindasbord.html" class="nav-item"><span>🏠</span>Home</a>
+        <a href="manage-users.html" class="nav-item"><span>👥</span>Users</a>
+        <a href="reports.html" class="nav-item"><span>📊</span>Reports</a>
+        <a href="notices.html" class="nav-item"><span>🔔</span>Notice</a>
+        <a href="parent-feedback.html" class="nav-item active"><span>💬</span>Feedback</a>
+    </nav>
+</div>
+
+<div class="modal-backdrop" id="modal">
+    <form class="sheet" id="feedbackForm">
+        <strong>Add Parent Entry</strong>
+        <select id="fType">
+            <option value="complaint">Complaint</option>
+            <option value="review">Good Review</option>
+        </select>
+        <input id="fParent" type="text" placeholder="Parent Name (e.g. Mrs. Gupta)" required>
+        <input id="fClass" type="text" placeholder="Class &amp; Topic (e.g. Class 7 - A • Bus #12)" required>
+        <select id="fRating">
+            <option value="5">5 Stars</option>
+            <option value="4">4 Stars</option>
+            <option value="3">3 Stars</option>
+            <option value="2">2 Stars</option>
+            <option value="1">1 Star</option>
+        </select>
+        <textarea id="fMsg" rows="3" placeholder="Write complaint or review..." required></textarea>
+        <div class="sheet-actions">
+            <button type="button" class="btn-cancel" id="closeModal">Cancel</button>
+            <button type="submit" class="btn-save">Save</button>
+        </div>
+    </form>
+</div>
+
+<script>
+const STORAGE_KEY = "ramschool_parent_feedback_v1";
+const seedData = [
+    { id: 1, type: "complaint", resolved: false, parent: "Mr. Rajesh Tiwari", meta: "Class 6 - B • Bus #07", rating: 2, msg: "Morning bus was 10 minutes late near square without prior alert.", date: "Today, 08:15 AM" },
+    { id: 2, type: "review", resolved: true, parent: "Mrs. Neha Sharma", meta: "Class 10 - A • Academics", rating: 5, msg: "Maths and science teachers share clear weekly revision notes. Very helpful!", date: "Yesterday" },
+    { id: 3, type: "complaint", resolved: false, parent: "Mr. Anil Verma", meta: "Class 8 - A • Fee Receipt", rating: 3, msg: "Online fee receipt PDF took time to reflect in the portal.", date: "Yesterday" },
+    { id: 4, type: "review", resolved: true, parent: "Mrs. Sunita Joshi", meta: "Class 5 - A • Safety", rating: 5, msg: "Gate security and live bus tracking give parents great peace of mind.", date: "2 days ago" }
+];
+
+function loadEntries() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+    } catch (_) {}
+    return [...seedData];
+}
+
+let entries = loadEntries();
+let activeType = "all";
+
+const listEl = document.getElementById("feedbackList");
+const searchEl = document.getElementById("searchInput");
+const modal = document.getElementById("modal");
+
+function saveEntries() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries)); } catch (_) {}
+}
+
+function render() {
+    const q = searchEl.value.trim().toLowerCase();
+    const openComplaints = entries.filter(e => e.type === "complaint" && !e.resolved).length;
+    const reviews = entries.filter(e => e.type === "review");
+    const avg = entries.length
+        ? (entries.reduce((s, e) => s + Number(e.rating || 0), 0) / entries.length).toFixed(1)
+        : "0.0";
+
+    document.getElementById("openCount").textContent = openComplaints;
+    document.getElementById("reviewCount").textContent = reviews.length;
+    document.getElementById("avgRating").textContent = `${avg}★`;
+
+    const filtered = entries.filter(e => {
+        const matchType = activeType === "all" || e.type === activeType;
+        const matchText = `${e.parent} ${e.meta} ${e.msg}`.toLowerCase().includes(q);
+        return matchType && matchText;
+    });
+
+    listEl.innerHTML = filtered.map(e => {
+        const isComplaint = e.type === "complaint";
+        const pillClass = isComplaint ? (e.resolved ? "resolved" : "complaint") : "review";
+        const pillLabel = isComplaint ? (e.resolved ? "Resolved" : "Complaint") : "Good Review";
+        const stars = "★".repeat(e.rating) + "☆".repeat(5 - e.rating);
+
+        return `
+            <article class="card">
+                <div class="card-top">
+                    <div>
+                        <strong>${e.parent}</strong>
+                        <small>${e.meta} &bull; ${e.date}</small>
+                    </div>
+                    <span class="pill ${pillClass}">${pillLabel}</span>
+                </div>
+                <p class="message">${e.msg}</p>
+                <div class="card-foot">
+                    <span class="stars">${stars}</span>
+                    ${isComplaint
+                        ? `<button type="button" class="resolve-btn" data-id="${e.id}">${e.resolved ? "Reopen" : "Mark Resolved"}</button>`
+                        : `<span>Verified Parent</span>`
+                    }
+                </div>
+            </article>
+        `;
+    }).join("") || `<p style="text-align:center;color:var(--muted);font-size:13px;padding:18px;">No matching feedback found.</p>`;
+
+    listEl.querySelectorAll(".resolve-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const id = Number(btn.dataset.id);
+            entries = entries.map(e => e.id === id ? { ...e, resolved: !e.resolved } : e);
+            saveEntries();
+            render();
+        });
+    });
+}
+
+document.querySelectorAll("#tabs .tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+        document.querySelectorAll("#tabs .tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        activeType = tab.dataset.type;
+        render();
+    });
+});
+
+searchEl.addEventListener("input", render);
+document.getElementById("openModal").addEventListener("click", () => modal.classList.add("open"));
+document.getElementById("closeModal").addEventListener("click", () => modal.classList.remove("open"));
+modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+
+document.getElementById("feedbackForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const type = document.getElementById("fType").value;
+    entries.unshift({
+        id: Date.now(),
+        type,
+        resolved: type === "review",
+        parent: document.getElementById("fParent").value.trim(),
+        meta: document.getElementById("fClass").value.trim(),
+        rating: Number(document.getElementById("fRating").value),
+        msg: document.getElementById("fMsg").value.trim(),
+        date: "Just now"
+    });
+    saveEntries();
+    e.target.reset();
+    modal.classList.remove("open");
+    render();
+});
+
+render();
+</script>
+<script src="student-mascot.js"></script>
+</body>
+</html>

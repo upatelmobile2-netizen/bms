@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bus Conductor Dashboard | Ram School</title>
+<style>
+:root {
+    --bg: #eef2f6;
+    --surface: #ffffff;
+    --subtle: #f8fafc;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --accent: #1e3a8a;
+    --accent-soft: #eff6ff;
+    --ok-bg: #dcfce7;
+    --ok-ink: #15803d;
+    --warn-bg: #fef3c7;
+    --warn-ink: #b45309;
+    --bad-bg: #fee2e2;
+    --bad-ink: #b91c1c;
+    --radius-lg: 20px;
+    --radius-md: 12px;
+    --radius-sm: 10px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 20px 12px;
+}
+
+.app {
+    width: 100%;
+    max-width: 440px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    padding-bottom: 72px;
+    position: relative;
+}
+
+.header {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.back {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--subtle);
+    color: var(--ink);
+    text-decoration: none;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+}
+
+.header h2 {
+    font-size: 15.5px;
+    font-weight: 700;
+}
+
+.header p {
+    font-size: 11.5px;
+    color: var(--muted);
+}
+
+.trip-btn {
+    height: 34px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.trip-btn.active {
+    background: var(--ok-ink);
+}
+
+.content {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.trip-bar {
+    background: var(--accent-soft);
+    border: 1px solid #bfdbfe;
+    border-radius: var(--radius-md);
+    padding: 11px 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12.5px;
+}
+
+.trip-bar strong {
+    color: var(--accent);
+}
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+}
+
+.sum {
+    background: var(--subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 9px 6px;
+    text-align: center;
+}
+
+.sum small {
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+.sum strong {
+    display: block;
+    font-size: 16px;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+}
+
+.controls {
+    display: flex;
+    gap: 8px;
+}
+
+.search,
+.select {
+    height: 38px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--subtle);
+    font-size: 12.5px;
+    padding: 0 10px;
+    outline: none;
+}
+
+.search {
+    flex: 1;
+}
+
+.chips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.chip {
+    height: 29px;
+    padding: 0 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.chip.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: #bfdbfe;
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.student-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px;
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.student-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.student-top strong {
+    font-size: 14px;
+    display: block;
+}
+
+.student-top small {
+    font-size: 11.5px;
+    color: var(--muted);
+}
+
+.pill {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.pill.pending { background: var(--warn-bg); color: var(--warn-ink); }
+.pill.picked { background: var(--accent-soft); color: var(--accent); }
+.pill.dropped { background: var(--ok-bg); color: var(--ok-ink); }
+.pill.absent { background: var(--bad-bg); color: var(--bad-ink); }
+
+.actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+.act-btn {
+    height: 34px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--subtle);
+    color: var(--ink);
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.act-btn.pick.on {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+}
+
+.act-btn.drop.on {
+    background: var(--ok-ink);
+    color: #fff;
+    border-color: var(--ok-ink);
+}
+
+.act-btn.abs.on {
+    background: var(--bad-ink);
+    color: #fff;
+    border-color: var(--bad-ink);
+}
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 440px;
+    height: 62px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.nav-item.active {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+@media (max-width: 480px) {
+    body { padding: 0; background: var(--surface); }
+    .app { max-width: none; min-height: 100vh; border: none; border-radius: 0; box-shadow: none; }
+    .bottom-nav { max-width: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+    <header class="header">
+        <div class="header-left">
+            <a href="buses-status.html" class="back" aria-label="Back to Buses">&#8592;</a>
+            <div>
+                <h2>Bus #12 &bull; Conductor</h2>
+                <p>Route B &bull; Vijay Nagar</p>
+            </div>
+        </div>
+        <button type="button" class="trip-btn" id="tripBtn">Start Trip</button>
+    </header>
+
+    <main class="content">
+        <div class="trip-bar">
+            <span>Shift: <strong id="shiftLabel">Morning Pick-up</strong></span>
+            <span id="tripStatus">Ready</span>
+        </div>
+
+        <section class="summary">
+            <div class="sum"><small>Pending</small><strong id="cPending" style="color:var(--warn-ink)">0</strong></div>
+            <div class="sum"><small>Picked</small><strong id="cPicked" style="color:var(--accent)">0</strong></div>
+            <div class="sum"><small>Dropped</small><strong id="cDropped" style="color:var(--ok-ink)">0</strong></div>
+            <div class="sum"><small>Absent</small><strong id="cAbsent" style="color:var(--bad-ink)">0</strong></div>
+        </section>
+
+        <div class="controls">
+            <input id="q" class="search" type="text" placeholder="Search student or roll...">
+            <select id="stopFilter" class="select">
+                <option value="all">All Stops</option>
+                <option value="Vijay Nagar Sq">Vijay Nagar Sq</option>
+                <option value="Scheme 54">Scheme 54</option>
+                <option value="MR-9">MR-9</option>
+            </select>
+        </div>
+
+        <div class="chips" id="statusChips">
+            <button type="button" class="chip active" data-state="all">All</button>
+            <button type="button" class="chip" data-state="pending">Pending</button>
+            <button type="button" class="chip" data-state="picked">Picked</button>
+            <button type="button" class="chip" data-state="dropped">Dropped</button>
+            <button type="button" class="chip" data-state="absent">Absent</button>
+        </div>
+
+        <section class="list" id="studentList"></section>
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="conductor-dashboard.html" class="nav-item active"><span>🚌</span>Pick / Drop</a>
+        <a href="buses-status.html" class="nav-item"><span>🗺️</span>Bus Status</a>
+        <a href="admindasbord.html" class="nav-item"><span>🏠</span>Admin</a>
+    </nav>
+</div>
+
+<script>
+const STORAGE_KEY = "ramschool_bus12_pickdrop_v1";
+const seedStudents = [
+    { id: 1, name: "Rohan Tiwari", cls: "Class 6 - B", roll: "18", stop: "Vijay Nagar Sq", state: "pending", time: "" },
+    { id: 2, name: "Ananya Verma", cls: "Class 7 - A", roll: "09", stop: "Scheme 54", state: "picked", time: "07:14 AM" },
+    { id: 3, name: "Kabir Sharma", cls: "Class 10 - A", roll: "27", stop: "MR-9", state: "dropped", time: "07:52 AM" },
+    { id: 4, name: "Diya Joshi", cls: "Class 5 - A", roll: "14", stop: "Vijay Nagar Sq", state: "absent", time: "Parent Informed" }
+];
+
+function loadState() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+    } catch (_) {}
+    return { running: false, students: seedStudents };
+}
+
+let model = loadState();
+let stateFilter = "all";
+
+const tripBtn = document.getElementById("tripBtn");
+const tripStatus = document.getElementById("tripStatus");
+const qEl = document.getElementById("q");
+const stopEl = document.getElementById("stopFilter");
+const listEl = document.getElementById("studentList");
+
+function save() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(model)); } catch (_) {}
+}
+
+function nowTime() {
+    return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+}
+
+function labelFor(state) {
+    if (state === "picked") return "Picked Up";
+    if (state === "dropped") return "Dropped";
+    if (state === "absent") return "Absent";
+    return "Pending";
+}
+
+function render() {
+    tripBtn.textContent = model.running ? "End Trip" : "Start Trip";
+    tripBtn.classList.toggle("active", model.running);
+    tripStatus.textContent = model.running ? "Live Running" : "Ready";
+
+    const counts = { pending: 0, picked: 0, dropped: 0, absent: 0 };
+    model.students.forEach(s => { counts[s.state] = (counts[s.state] || 0) + 1; });
+    document.getElementById("cPending").textContent = counts.pending;
+    document.getElementById("cPicked").textContent = counts.picked;
+    document.getElementById("cDropped").textContent = counts.dropped;
+    document.getElementById("cAbsent").textContent = counts.absent;
+
+    const term = qEl.value.trim().toLowerCase();
+    const stop = stopEl.value;
+
+    const rows = model.students.filter(s => {
+        const matchState = stateFilter === "all" || s.state === stateFilter;
+        const matchStop = stop === "all" || s.stop === stop;
+        const matchText = `${s.name} ${s.cls} ${s.roll} ${s.stop}`.toLowerCase().includes(term);
+        return matchState && matchStop && matchText;
+    });
+
+    listEl.innerHTML = rows.map(s => `
+        <article class="student-card">
+            <div class="student-top">
+                <div>
+                    <strong>${s.name}</strong>
+                    <small>${s.cls} &bull; Roll ${s.roll} &bull; ${s.stop}${s.time ? ` &bull; ${s.time}` : ""}</small>
+                </div>
+                <span class="pill ${s.state}">${labelFor(s.state)}</span>
+            </div>
+            <div class="actions">
+                <button type="button" class="act-btn pick ${s.state === "picked" ? "on" : ""}" data-id="${s.id}" data-act="picked">Pick</button>
+                <button type="button" class="act-btn drop ${s.state === "dropped" ? "on" : ""}" data-id="${s.id}" data-act="dropped">Drop</button>
+                <button type="button" class="act-btn abs ${s.state === "absent" ? "on" : ""}" data-id="${s.id}" data-act="absent">Absent</button>
+            </div>
+        </article>
+    `).join("") || `<p style="text-align:center;color:var(--muted);font-size:13px;padding:14px;">No student matches filter.</p>`;
+
+    listEl.querySelectorAll(".act-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const id = Number(btn.dataset.id);
+            const act = btn.dataset.act;
+            model.students = model.students.map(s => {
+                if (s.id !== id) return s;
+                const nextState = s.state === act ? "pending" : act;
+                return {
+                    ...s,
+                    state: nextState,
+                    time: nextState === "pending" ? "" : (nextState === "absent" ? "Marked Absent" : nowTime())
+                };
+            });
+            save();
+            render();
+        });
+    });
+}
+
+tripBtn.addEventListener("click", () => {
+    model.running = !model.running;
+    save();
+    render();
+});
+
+document.querySelectorAll("#statusChips .chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+        document.querySelectorAll("#statusChips .chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        stateFilter = chip.dataset.state;
+        render();
+    });
+});
+
+qEl.addEventListener("input", render);
+stopEl.addEventListener("change", render);
+render();
+</script>
+<script src="student-mascot.js"></script>
+</body>
+</html>
