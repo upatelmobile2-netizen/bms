@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>More | Bharat Mata School</title>
+
+<style>
+:root {
+    --bg: #eef2f6;
+    --surface: #ffffff;
+    --surface-subtle: #f8fafc;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --accent: #1e3a8a;
+    --accent-dark: #172554;
+    --accent-soft: #eff6ff;
+    --success-bg: #ecfdf5;
+    --success-border: #a7f3d0;
+    --success-ink: #047857;
+    --radius-lg: 20px;
+    --radius-md: 12px;
+    --radius-sm: 10px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 20px 12px;
+}
+
+.app {
+    width: 100%;
+    max-width: 420px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    padding-bottom: 72px;
+    position: relative;
+}
+
+/* Header */
+.header {
+    height: 58px;
+    padding: 0 16px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.back-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-subtle);
+    color: var(--ink);
+    text-decoration: none;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+}
+
+.header h2 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.header-space {
+    width: 36px;
+}
+
+/* Content */
+.content {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.card {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+}
+
+.live-pill {
+    background: var(--success-bg);
+    color: var(--success-ink);
+    border: 1px solid var(--success-border);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+}
+
+/* Bus Map Preview */
+.map-box {
+    height: 128px;
+    border-radius: var(--radius-sm);
+    border: 1px solid #bfdbfe;
+    background:
+        linear-gradient(90deg, rgba(30, 58, 138, 0.07) 1px, transparent 1px) 0 0 / 24px 24px,
+        linear-gradient(rgba(30, 58, 138, 0.07) 1px, transparent 1px) 0 0 / 24px 24px,
+        var(--accent-soft);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+}
+
+.route-line {
+    height: 4px;
+    background: #cbd5e1;
+    border-radius: 999px;
+    position: relative;
+    margin: auto 0;
+}
+
+.route-progress {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 999px;
+    transition: width 0.35s ease;
+}
+
+.bus-marker {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    border: 2px solid #fff;
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+    box-shadow: 0 4px 10px rgba(30, 58, 138, 0.28);
+    transition: left 0.35s ease;
+}
+
+.map-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.bus-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.detail-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 10px;
+}
+
+.detail-box small {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.detail-box strong {
+    font-size: 13px;
+    color: var(--ink);
+    margin-top: 2px;
+    display: block;
+}
+
+.btn-row {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-primary,
+.btn-secondary {
+    flex: 1;
+    height: 38px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: grid;
+    place-items: center;
+}
+
+.btn-primary {
+    border: none;
+    background: var(--accent);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: var(--accent-dark);
+}
+
+.btn-secondary {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+}
+
+/* Notification Switches */
+.toggle-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.toggle-row:last-of-type {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.toggle-row strong {
+    display: block;
+    font-size: 13px;
+    color: var(--ink);
+}
+
+.toggle-row small {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.switch {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    inset: 0;
+    background: #cbd5e1;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.slider::before {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    left: 3px;
+    top: 3px;
+    background: #fff;
+    border-radius: 50%;
+    transition: 0.2s;
+}
+
+.switch input:checked + .slider {
+    background: var(--accent);
+}
+
+.switch input:checked + .slider::before {
+    transform: translateX(20px);
+}
+
+.saved-note {
+    font-size: 11px;
+    color: var(--success-ink);
+    font-weight: 600;
+    min-height: 16px;
+}
+
+/* Quick Links */
+.links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.link-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 12px;
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.link-item:hover {
+    border-color: #94a3b8;
+}
+
+/* Bottom Nav */
+.bottom-navigation {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 420px;
+    height: 64px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: center;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 6px 0;
+}
+
+.nav-item.active {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 0;
+        background: var(--surface);
+    }
+
+    .app {
+        max-width: none;
+        min-height: 100vh;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .bottom-navigation {
+        max-width: none;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+    <header class="header">
+        <a href="parent-dashboard.html" class="back-btn" aria-label="Back to dashboard">&#8592;</a>
+        <h2>More</h2>
+        <div class="header-space"></div>
+    </header>
+
+    <main class="content">
+
+        <!-- LIVE BUS LOCATION -->
+        <section class="card" aria-label="Live Bus Location">
+            <div class="card-head">
+                <div>
+                    <div class="eyebrow">Transport Tracking</div>
+                    <strong style="font-size: 15px;">Bus #12 &bull; Route B</strong>
+                </div>
+                <span class="live-pill">Live Demo</span>
+            </div>
+
+            <div class="map-box">
+                <div class="map-meta">
+                    <span id="currentStop">Near Vijay Nagar Square</span>
+                    <span id="etaText">ETA: 8 min</span>
+                </div>
+
+                <div class="route-line">
+                    <div class="route-progress" id="routeProgress" style="width: 65%;"></div>
+                    <div class="bus-marker" id="busMarker" style="left: 65%;">🚌</div>
+                </div>
+
+                <div class="map-meta">
+                    <span>School Gate</span>
+                    <span>Stop: Rohan's Home</span>
+                </div>
+            </div>
+
+            <div class="bus-details">
+                <div class="detail-box">
+                    <small>Driver</small>
+                    <strong>Ramesh Verma</strong>
+                </div>
+                <div class="detail-box">
+                    <small>Speed / Status</small>
+                    <strong id="speedText">32 km/h &bull; On Time</strong>
+                </div>
+            </div>
+
+            <div class="btn-row">
+                <button type="button" class="btn-primary" id="simulateBtn">Simulate Bus Move</button>
+                <a href="https://maps.google.com/?q=Indore" target="_blank" rel="noopener" class="btn-secondary">Open Map</a>
+            </div>
+        </section>
+
+        <!-- NOTIFICATION PREFERENCES -->
+        <section class="card" aria-label="Notification Settings">
+            <div class="eyebrow">Notification Preferences</div>
+
+            <div class="toggle-row">
+                <div>
+                    <strong>Bus Arrival &amp; Pickup Alerts</strong>
+                    <small>Notify when bus is 5 min away or student boards</small>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" data-pref="bus" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="toggle-row">
+                <div>
+                    <strong>Attendance Alerts</strong>
+                    <small>Instant alert if student is marked Absent</small>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" data-pref="attendance" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="toggle-row">
+                <div>
+                    <strong>Homework &amp; Notices</strong>
+                    <small>Daily assignments and school circulars</small>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" data-pref="homework" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="toggle-row">
+                <div>
+                    <strong>Fee Reminders</strong>
+                    <small>Due dates and payment receipts</small>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" data-pref="fees">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="saved-note" id="prefNote"></div>
+        </section>
+
+        <!-- QUICK LINKS -->
+        <section class="card">
+            <div class="eyebrow">Quick Access</div>
+            <div class="links">
+                <a href="parent-dashboard.html" class="link-item">Dashboard</a>
+                <a href="attendance.html" class="link-item">Attendance</a>
+                <a href="homework.html" class="link-item">Homework</a>
+                <a href="fees.html" class="link-item">Fee Details</a>
+            </div>
+        </section>
+
+    </main>
+
+    <nav class="bottom-navigation">
+        <a href="parent-dashboard.html" class="nav-item">
+            <span>🏠</span>Home
+        </a>
+        <a href="attendance.html" class="nav-item">
+            <span>✅</span>Attendance
+        </a>
+        <a href="results.html" class="nav-item">
+            <span>🏆</span>Results
+        </a>
+        <a href="more.html" class="nav-item active">
+            <span>☰</span>More
+        </a>
+    </nav>
+
+</div>
+
+<script>
+// Demo live bus progress simulation
+const stops = [
+    { pos: 25, name: "School Gate", eta: "16 min", speed: "24 km/h • Departed" },
+    { pos: 65, name: "Near Vijay Nagar Square", eta: "8 min", speed: "32 km/h • On Time" },
+    { pos: 92, name: "Approaching Sector Stop", eta: "2 min", speed: "18 km/h • Arriving" }
+];
+let stepIndex = 1;
+
+document.getElementById("simulateBtn").addEventListener("click", () => {
+    stepIndex = (stepIndex + 1) % stops.length;
+    const s = stops[stepIndex];
+    document.getElementById("routeProgress").style.width = `${s.pos}%`;
+    document.getElementById("busMarker").style.left = `${s.pos}%`;
+    document.getElementById("currentStop").textContent = s.name;
+    document.getElementById("etaText").textContent = `ETA: ${s.eta}`;
+    document.getElementById("speedText").textContent = s.speed;
+});
+
+// Save notification toggles in localStorage
+const STORAGE_KEY = "bms_parent_notif_prefs";
+const prefNote = document.getElementById("prefNote");
+const toggles = Array.from(document.querySelectorAll('input[type="checkbox"][data-pref]'));
+
+function loadPrefs() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        toggles.forEach((t) => {
+            if (typeof saved[t.dataset.pref] === "boolean") {
+                t.checked = saved[t.dataset.pref];
+            }
+        });
+    } catch (_) {}
+}
+
+function savePrefs() {
+    const data = {};
+    toggles.forEach((t) => {
+        data[t.dataset.pref] = t.checked;
+    });
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    } catch (_) {}
+    prefNote.textContent = "Notification preferences saved.";
+}
+
+toggles.forEach((t) => t.addEventListener("change", savePrefs));
+loadPrefs();
+</script>
+
+</body>
+</html>

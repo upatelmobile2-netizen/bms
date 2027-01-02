@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Homework | Bharat Mata School</title>
+
+<style>
+:root {
+    --bg: #eef2f6;
+    --surface: #ffffff;
+    --surface-subtle: #f8fafc;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --accent: #1e3a8a;
+    --accent-soft: #eff6ff;
+    --pending-bg: #fef3c7;
+    --pending-border: #fde68a;
+    --pending-ink: #92400e;
+    --done-bg: #ecfdf5;
+    --done-border: #a7f3d0;
+    --done-ink: #047857;
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --radius-sm: 10px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 20px 12px;
+}
+
+.app {
+    width: 100%;
+    max-width: 420px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+}
+
+/* Header */
+.header {
+    height: 58px;
+    padding: 0 16px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.back-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-subtle);
+    color: var(--ink);
+    text-decoration: none;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+}
+
+.header h2 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.header-space {
+    width: 36px;
+}
+
+/* Content */
+.content {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Summary Strip */
+.summary {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.summary-box {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+}
+
+.summary-box small {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.summary-box strong {
+    display: block;
+    font-size: 22px;
+    margin-top: 4px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Filter Tabs */
+.tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    padding: 4px;
+    border-radius: var(--radius-sm);
+}
+
+.tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 6px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.tab-btn.active {
+    background: var(--surface);
+    color: var(--accent);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+/* Homework Cards */
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.hw-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.hw-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.subject-pill {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 9px;
+    border-radius: 999px;
+}
+
+.status-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+}
+
+.status-badge.pending {
+    background: var(--pending-bg);
+    border-color: var(--pending-border);
+    color: var(--pending-ink);
+}
+
+.status-badge.submitted {
+    background: var(--done-bg);
+    border-color: var(--done-border);
+    color: var(--done-ink);
+}
+
+.hw-card h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.hw-card p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.45;
+}
+
+.hw-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-top: 6px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.due-date {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+.toggle-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-subtle);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.toggle-btn:hover {
+    border-color: #94a3b8;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 0;
+        background: var(--surface);
+    }
+
+    .app {
+        max-width: none;
+        min-height: 100vh;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <header class="header">
+        <a href="parent-dashboard.html" class="back-btn" aria-label="Back to dashboard">&#8592;</a>
+        <h2>Homework</h2>
+        <div class="header-space"></div>
+    </header>
+
+    <main class="content">
+
+        <section class="summary">
+            <div class="summary-box">
+                <small>Pending</small>
+                <strong id="pendingCount">2</strong>
+            </div>
+            <div class="summary-box">
+                <small>Submitted</small>
+                <strong id="submittedCount">1</strong>
+            </div>
+        </section>
+
+        <div class="tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-filter="all">All</button>
+            <button type="button" class="tab-btn" data-filter="pending">Pending</button>
+            <button type="button" class="tab-btn" data-filter="submitted">Submitted</button>
+        </div>
+
+        <section class="list" id="homeworkList">
+
+            <article class="hw-card" data-status="pending">
+                <div class="hw-top">
+                    <span class="subject-pill">Mathematics</span>
+                    <span class="status-badge pending">Pending</span>
+                </div>
+                <h3>Fractions Worksheet (Page 42)</h3>
+                <p>Complete questions 1 to 10 in the practice notebook.</p>
+                <div class="hw-footer">
+                    <span class="due-date">Due: Tomorrow</span>
+                    <button type="button" class="toggle-btn">Mark Submitted</button>
+                </div>
+            </article>
+
+            <article class="hw-card" data-status="pending">
+                <div class="hw-top">
+                    <span class="subject-pill">Science</span>
+                    <span class="status-badge pending">Pending</span>
+                </div>
+                <h3>Parts of a Plant Diagram</h3>
+                <p>Draw and label root, stem, leaf, and flower neatly.</p>
+                <div class="hw-footer">
+                    <span class="due-date">Due: 04 Jan 2027</span>
+                    <button type="button" class="toggle-btn">Mark Submitted</button>
+                </div>
+            </article>
+
+            <article class="hw-card" data-status="submitted">
+                <div class="hw-top">
+                    <span class="subject-pill">English</span>
+                    <span class="status-badge submitted">Submitted</span>
+                </div>
+                <h3>Short Paragraph on My School</h3>
+                <p>Submitted 6-sentence paragraph with punctuation check.</p>
+                <div class="hw-footer">
+                    <span class="due-date">Submitted: 31 Dec 2026</span>
+                    <button type="button" class="toggle-btn">Undo</button>
+                </div>
+            </article>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+const tabs = document.querySelectorAll('.tab-btn');
+const cards = Array.from(document.querySelectorAll('.hw-card'));
+const pendingCount = document.getElementById('pendingCount');
+const submittedCount = document.getElementById('submittedCount');
+
+let activeFilter = 'all';
+
+function refreshUI() {
+    let pending = 0;
+    let submitted = 0;
+
+    cards.forEach((card) => {
+        const status = card.dataset.status;
+        const badge = card.querySelector('.status-badge');
+        const btn = card.querySelector('.toggle-btn');
+
+        if (status === 'pending') {
+            pending++;
+            badge.textContent = 'Pending';
+            badge.className = 'status-badge pending';
+            btn.textContent = 'Mark Submitted';
+        } else {
+            submitted++;
+            badge.textContent = 'Submitted';
+            badge.className = 'status-badge submitted';
+            btn.textContent = 'Undo';
+        }
+
+        const show = activeFilter === 'all' || activeFilter === status;
+        card.style.display = show ? '' : 'none';
+    });
+
+    pendingCount.textContent = pending;
+    submittedCount.textContent = submitted;
+}
+
+tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        activeFilter = tab.dataset.filter;
+        refreshUI();
+    });
+});
+
+cards.forEach((card) => {
+    card.querySelector('.toggle-btn').addEventListener('click', () => {
+        card.dataset.status = card.dataset.status === 'pending' ? 'submitted' : 'pending';
+        refreshUI();
+    });
+});
+
+refreshUI();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Login</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #edf1fa;
+    padding: 15px;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 420px;
+    min-height: 680px;
+    background: #fff;
+    border: 2px solid #10265c;
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+/* Blue Background */
+.top-section {
+    height: 190px;
+    background: linear-gradient(130deg,#0648bc,#00338c);
+    position: relative;
+    overflow: hidden;
+}
+
+.top-section::after {
+    content: "";
+    position: absolute;
+    width: 150%;
+    height: 150px;
+    background: #fff;
+    left: -25%;
+    bottom: -95px;
+    border-radius: 50% 50% 0 0;
+    transform: rotate(-12deg);
+}
+
+/* Time */
+.status-bar {
+    position: absolute;
+    top: 12px;
+    left: 17px;
+    right: 17px;
+    z-index: 2;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Main Content */
+.login-content {
+    position: relative;
+    z-index: 2;
+    margin-top: -105px;
+    padding: 0 18px;
+    text-align: center;
+}
+
+/* Teacher Image */
+.teacher-image {
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+    border: 2px solid #58a9ff;
+    background: #c7e4ff;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto 10px;
+}
+
+.login-content h1 {
+    font-size: 25px;
+    font-weight: 800;
+    color: #101d50;
+    margin-bottom: 4px;
+}
+
+.subtitle {
+    color: #111c4b;
+    font-size: 14px;
+    margin-bottom: 19px;
+    font-weight: 500;
+}
+
+/* Input Fields */
+.input-box {
+    width: 100%;
+    height: 44px;
+    border: 1.5px solid #d9e2fb;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    padding: 0 12px;
+    background: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+}
+
+.input-icon {
+    font-size: 19px;
+    color: #34436e;
+    width: 30px;
+    text-align: left;
+}
+
+.input-box input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 14px;
+    color: #14204e;
+    background: transparent;
+}
+
+.input-box input::placeholder {
+    color: #3d4b79;
+    opacity: 1;
+}
+
+.toggle-password {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 19px;
+    color: #26345e;
+}
+
+/* Remember Password */
+.options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 13px 0 21px;
+    font-size: 11px;
+    color: #101c4b;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+}
+
+.remember input {
+    width: 16px;
+    height: 16px;
+    accent-color: #0649c6;
+}
+
+.options a {
+    color: #101c4b;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Login Button */
+.login-btn {
+    width: 100%;
+    height: 46px;
+    border: none;
+    border-radius: 13px;
+    background: linear-gradient(110deg,#064dc7,#0036ae);
+    color: white;
+    font-size: 19px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 3px 7px rgba(0,55,170,0.15);
+}
+
+.login-btn:active {
+    transform: scale(0.98);
+}
+
+/* Footer */
+.footer {
+    margin-top: 17px;
+    background: #f5f7fc;
+    margin-left: -18px;
+    margin-right: -18px;
+    min-height: 65px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #10235b;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    body {
+        padding: 0;
+        background: white;
+        align-items: flex-start;
+    }
+
+    .login-container {
+        width: 100%;
+        max-width: none;
+        min-height: 100vh;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .top-section {
+        height: 190px;
+    }
+
+    .login-content {
+        margin-top: -105px;
+        padding: 0 20px;
+    }
+}
+
+@media (max-width: 360px) {
+    .teacher-image {
+        width: 125px;
+        height: 125px;
+    }
+
+    .login-content h1 {
+        font-size: 23px;
+    }
+
+    .options {
+        font-size: 10px;
+    }
+
+    .login-content {
+        margin-top: -90px;
+    }
+}
+
+@media (min-width: 768px) {
+    .login-container {
+        max-width: 400px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <!-- Blue Header -->
+    <div class="top-section">
+        <div class="status-bar">
+            <span>9:41</span>
+            <span>◖◖◖ ◉ ▰</span>
+        </div>
+    </div>
+
+    <!-- Login Content -->
+    <div class="login-content">
+
+        <!-- Teacher Illustration -->
+        <img
+            class="teacher-image"
+            src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png"
+            alt="Teacher Illustration"
+        >
+
+        <h1>Teacher Login</h1>
+        <p class="subtitle">Sign in to continue</p>
+
+        <!-- Login Form -->
+        <form onsubmit="login(event)">
+
+            <div class="input-box">
+                <span class="input-icon">✉</span>
+                <input
+                    type="text"
+                    placeholder="Email / Teacher ID"
+                >
+            </div>
+
+            <div class="input-box">
+                <span class="input-icon">🔒</span>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Password"
+                >
+                <button
+                    type="button"
+                    class="toggle-password"
+                    onclick="togglePassword()"
+                >◉</button>
+            </div>
+
+            <!-- Remember Me -->
+            <div class="options">
+
+                <label class="remember">
+                    <input type="checkbox">
+                    Remember Me
+                </label>
+
+                <a href="#">Forgot Password?</a>
+
+            </div>
+
+            <!-- Login Button -->
+            <button type="submit" class="login-btn">
+                Login
+            </button>
+
+        </form>
+
+        <!-- Footer -->
+        <div class="footer">
+            BMS &nbsp;•&nbsp; Smart Education
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function togglePassword() {
+    const password = document.getElementById("password");
+
+    password.type =
+        password.type === "password"
+        ? "text"
+        : "password";
+}
+
+function login(event) {
+    event.preventDefault();
+    window.location.href = "teachdasbord.html";
+}
+</script>
+
+</body>
+</html>
