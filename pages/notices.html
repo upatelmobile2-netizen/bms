@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notices | Admin</title>
+<style>
+:root {
+    --bg: #eef2f6; --surface: #fff; --subtle: #f8fafc;
+    --ink: #0f172a; --muted: #64748b; --border: #e2e8f0;
+    --accent: #1e3a8a; --accent-soft: #eff6ff;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: "Inter", "Segoe UI", system-ui, sans-serif; }
+body { background: var(--bg); color: var(--ink); min-height: 100vh; display: flex; justify-content: center; padding: 20px 12px; }
+.app { width: 100%; max-width: 440px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; box-shadow: 0 12px 32px rgba(15,23,42,.08); }
+.header { height: 58px; padding: 0 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.back { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border); background: var(--subtle); color: var(--ink); text-decoration: none; display: grid; place-items: center; font-size: 18px; }
+.header h2 { font-size: 16px; font-weight: 600; }
+.space { width: 36px; }
+.content { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.form { background: var(--subtle); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.form input, .form textarea { width: 100%; border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-size: 13px; background: var(--surface); outline: none; }
+.form textarea { min-height: 68px; resize: vertical; }
+.btn { height: 40px; border: none; border-radius: 8px; background: var(--accent); color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; }
+.notice { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; background: var(--surface); }
+.notice small { font-size: 11px; color: var(--accent); font-weight: 700; }
+.notice h3 { font-size: 14px; margin: 4px 0; }
+.notice p { font-size: 12px; color: var(--muted); line-height: 1.45; }
+.list { display: flex; flex-direction: column; gap: 10px; }
+@media (max-width: 480px) { body { padding: 0; background: var(--surface); } .app { max-width: none; min-height: 100vh; border: none; border-radius: 0; box-shadow: none; } }
+</style>
+</head>
+<body>
+<div class="app">
+    <header class="header">
+        <a href="admindasbord.html" class="back">&#8592;</a>
+        <h2>School Notices</h2>
+        <div class="space"></div>
+    </header>
+    <main class="content">
+        <form class="form" id="noticeForm">
+            <input type="text" id="title" placeholder="Notice title..." required>
+            <textarea id="desc" placeholder="Write notice details..." required></textarea>
+            <button type="submit" class="btn">Publish Notice</button>
+        </form>
+        <div class="list" id="noticeList">
+            <article class="notice"><small>01 Jan 2027</small><h3>New Year Reopening</h3><p>Classes resume as per regular timetable from tomorrow.</p></article>
+            <article class="notice"><small>26 Nov 2026</small><h3>School Holiday</h3><p>School will remain closed on Wednesday.</p></article>
+        </div>
+    </main>
+</div>
+<script>
+document.getElementById('noticeForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const t = document.getElementById('title').value.trim();
+    const d = document.getElementById('desc').value.trim();
+    if (!t || !d) return;
+    const el = document.createElement('article');
+    el.className = 'notice';
+    el.innerHTML = `<small>Today</small><h3></h3><p></p>`;
+    el.querySelector('h3').textContent = t;
+    el.querySelector('p').textContent = d;
+    document.getElementById('noticeList').prepend(el);
+    e.target.reset();
+});
+</script>
+</body>
+</html>

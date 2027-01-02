@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Ram School</title>
+    <link rel="stylesheet" href="admin-dashboard.css">
+
+    <script src="student-mascot.js"></script>
+</head>
+<body>
+
+<div class="phone">
+
+    <header class="top-header">
+        <div class="header-user">
+            <div class="avatar" aria-hidden="true">👨🏻‍💼</div>
+            <div>
+                <h3>Hello, Admin</h3>
+                <p>Ram School</p>
+            </div>
+        </div>
+
+        <div class="header-icons">
+            <a href="notices.html" class="icon-btn" aria-label="Notifications">🔔<span class="dot"></span></a>
+            <a href="settings.html" class="icon-btn" aria-label="Settings">☰</a>
+        </div>
+    </header>
+
+    <main class="content">
+        <section class="stats-grid" aria-label="School Statistics">
+            <a href="students-attendance-detail.html" class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon" aria-hidden="true">👥</div>
+                    <span class="stat-ratio">92%</span>
+                </div>
+                <p>Students Present</p>
+                <h2>1,150 <span>/ 1,250</span></h2>
+                <div class="mini-bar"><span style="width: 92%;"></span></div>
+            </a>
+
+            <a href="teachers-attendance.html" class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon" aria-hidden="true">👨🏻‍🏫</div>
+                    <span class="stat-ratio">93%</span>
+                </div>
+                <p>Teachers Present</p>
+                <h2>112 <span>/ 120</span></h2>
+                <div class="mini-bar"><span style="width: 93%;"></span></div>
+            </a>
+
+            <a href="staff-attendance.html" class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon" aria-hidden="true">👷</div>
+                    <span class="stat-ratio">92%</span>
+                </div>
+                <p>Staff Present</p>
+                <h2>78 <span>/ 85</span></h2>
+                <div class="mini-bar"><span style="width: 92%;"></span></div>
+            </a>
+
+            <a href="reports.html" class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon" aria-hidden="true">🏫</div>
+                    <span class="stat-ratio">Active</span>
+                </div>
+                <p>Classes Running</p>
+                <h2>42 <span>/ 45</span></h2>
+                <div class="mini-bar"><span style="width: 93%;"></span></div>
+            </a>
+
+            <a href="notices.html" class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon" aria-hidden="true">📢</div>
+                    <span class="stat-ratio">Live</span>
+                </div>
+                <p>Notices</p>
+                <h2>12</h2>
+                <div class="mini-bar"><span style="width: 75%;"></span></div>
+            </a>
+
+            <a href="reports.html" class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon" aria-hidden="true">📅</div>
+                    <span class="stat-ratio">Today</span>
+                </div>
+                <p>Overall Attendance</p>
+                <h2>92%</h2>
+                <div class="mini-bar"><span style="width: 92%;"></span></div>
+            </a>
+        </section>
+
+        <a href="buses-status.html" class="banner" style="text-decoration: none; justify-content: space-between;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <div class="banner-building" aria-hidden="true">🚌</div>
+                <div class="banner-text">
+                    <strong>Transport &amp; Buses</strong>
+                    <span>2 Running &bull; 1 Delayed &bull; 1 Maintenance</span>
+                </div>
+            </div>
+            <span style="font-size: 13px; font-weight: 700; color: var(--accent);">View &rarr;</span>
+        </a>
+
+        <h3 class="section-title">Quick Actions</h3>
+
+        <section class="quick-grid">
+            <a href="manage-users.html" class="quick-card">
+                <div class="icon" aria-hidden="true">👥</div>
+                <h4>Manage Users</h4>
+                <p>Students, Teachers</p>
+            </a>
+
+            <a href="reports.html" class="quick-card">
+                <div class="icon" aria-hidden="true">📊</div>
+                <h4>View Reports</h4>
+                <p>Analytics &amp; Reports</p>
+            </a>
+
+            <a href="settings.html" class="quick-card">
+                <div class="icon" aria-hidden="true">⚙️</div>
+                <h4>School Settings</h4>
+                <p>App Configuration</p>
+            </a>
+
+            <a href="gallery.html" class="quick-card">
+                <div class="icon" aria-hidden="true">🖼️</div>
+                <h4>Gallery</h4>
+                <p>Photos &amp; Events</p>
+            </a>
+        </section>
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="admindasbord.html" class="nav-item active">
+            <span>🏠</span>Home
+        </a>
+
+        <a href="manage-users.html" class="nav-item">
+            <span>👥</span>Users
+        </a>
+
+        <a href="reports.html" class="nav-item">
+            <span>📊</span>Reports
+        </a>
+
+        <a href="notices.html" class="nav-item">
+            <span>🔔</span>Notice
+        </a>
+
+        <a href="more.html" class="nav-item">
+            <span>☰</span>More
+        </a>
+    </nav>
+
+</div>
+
+</body>
+</html>

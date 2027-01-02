@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Dashboard</title>
+
+<style>
+:root {
+    --bg-canvas: #eef2f6;
+    --surface: #ffffff;
+    --surface-subtle: #f8fafc;
+    --ink-primary: #0f172a;
+    --ink-secondary: #475569;
+    --ink-muted: #64748b;
+    --border: #e2e8f0;
+    --accent: #1e3a8a;
+    --accent-soft: #eff6ff;
+    --success-bg: #ecfdf5;
+    --success-ink: #047857;
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --radius-sm: 10px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background: var(--bg-canvas);
+    color: var(--ink-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 20px 12px;
+}
+
+.phone {
+    width: 100%;
+    max-width: 400px;
+    min-height: calc(100vh - 40px);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    padding-bottom: 78px;
+}
+
+/* HEADER */
+.header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.menu {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-subtle);
+    color: var(--ink-primary);
+    font-size: 16px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+}
+
+.header h3 {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.notification {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-subtle);
+    font-size: 16px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+}
+
+.notification span {
+    position: absolute;
+    right: -4px;
+    top: -4px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--surface);
+}
+
+/* MAIN CONTENT */
+.content {
+    padding: 18px;
+}
+
+/* PROFILE */
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    margin-bottom: 14px;
+}
+
+.avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 1px solid #cbd5e1;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 26px;
+    flex-shrink: 0;
+}
+
+.profile-text p {
+    font-size: 12px;
+    color: var(--ink-muted);
+}
+
+.profile-text h2 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink-primary);
+    margin: 2px 0;
+}
+
+.role-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+/* STATISTICS */
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.stat-card {
+    padding: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.stat-info small {
+    display: block;
+    font-size: 11px;
+    color: var(--ink-muted);
+    line-height: 1.35;
+    margin-bottom: 4px;
+}
+
+.stat-info h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink-primary);
+}
+
+.stat-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+}
+
+/* ACTION CARDS */
+.section-label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+    margin-bottom: 10px;
+}
+
+.actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.action-card {
+    padding: 16px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    transition: border-color 0.18s ease, background-color 0.18s ease;
+    text-decoration: none;
+    color: inherit;
+}
+
+.action-card:hover {
+    border-color: #94a3b8;
+    background: var(--surface-subtle);
+}
+
+.action-card.primary-action {
+    border-color: #bfdbfe;
+    background: var(--accent-soft);
+}
+
+.action-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+}
+
+.action-card p {
+    color: var(--ink-primary);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+/* UPCOMING CLASSES */
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0 10px;
+}
+
+.section-title h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-primary);
+}
+
+.section-title a {
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.class-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    padding: 12px 14px;
+    gap: 12px;
+}
+
+.class-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--success-bg);
+    color: var(--success-ink);
+    border-radius: var(--radius-sm);
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.class-info {
+    flex: 1;
+}
+
+.class-info h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-primary);
+    margin-bottom: 2px;
+}
+
+.class-info p {
+    font-size: 12px;
+    color: var(--ink-muted);
+}
+
+.arrow {
+    font-size: 20px;
+    color: var(--ink-muted);
+}
+
+/* BOTTOM NAVIGATION */
+.bottom-nav {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 64px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    cursor: pointer;
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: var(--radius-sm);
+}
+
+.nav-item .nav-icon {
+    font-size: 18px;
+}
+
+.nav-item.active {
+    color: var(--accent);
+    font-weight: 600;
+    background: var(--accent-soft);
+}
+
+/* MOBILE FULL-BLEED */
+@media (max-width: 480px) {
+    body {
+        padding: 0;
+        background: var(--surface);
+    }
+
+    .phone {
+        max-width: none;
+        min-height: 100vh;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-left">
+            <button type="button" class="menu" aria-label="Menu" onclick="openPage('Menu')">☰</button>
+            <h3>Teacher Dashboard</h3>
+        </div>
+        <button type="button" class="notification" aria-label="Notifications" onclick="openPage('Notifications')">
+            🔔
+            <span>2</span>
+        </button>
+    </header>
+
+    <main class="content">
+
+        <!-- PROFILE -->
+        <section class="profile">
+            <div class="avatar">👨🏻‍💼</div>
+            <div class="profile-text">
+                <p>Welcome back,</p>
+                <h2>Mr. Sharma</h2>
+                <span class="role-tag">Faculty</span>
+            </div>
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="stats">
+            <div class="stat-card">
+                <div class="stat-info">
+                    <small>Today's Classes</small>
+                    <h2>3</h2>
+                </div>
+                <div class="stat-icon">🗓️</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-info">
+                    <small>Total Students</small>
+                    <h2>120</h2>
+                </div>
+                <div class="stat-icon">👥</div>
+            </div>
+        </section>
+
+        <!-- ACTION BUTTONS -->
+        <p class="section-label">Quick Actions</p>
+        <section class="actions">
+            <a class="action-card primary-action" href="takeattendance.html">
+                <div class="action-icon">✅</div>
+                <p>Take Attendance</p>
+            </a>
+
+            <div class="action-card" onclick="openPage('Add Homework')">
+                <div class="action-icon">📖</div>
+                <p>Add Homework</p>
+            </div>
+
+            <div class="action-card" onclick="openPage('Upload Marks')">
+                <div class="action-icon">📊</div>
+                <p>Upload Marks</p>
+            </div>
+
+            <div class="action-card" onclick="openPage('View Notices')">
+                <div class="action-icon">🔔</div>
+                <p>View Notices</p>
+            </div>
+        </section>
+
+        <!-- UPCOMING CLASSES -->
+        <div class="section-title">
+            <h3>Upcoming Classes</h3>
+            <a href="#" onclick="openPage('All Classes')">View All</a>
+        </div>
+
+        <div class="class-card">
+            <div class="class-icon">📗</div>
+            <div class="class-info">
+                <h4>Class 10 - A</h4>
+                <p>10:00 AM - 10:45 AM</p>
+            </div>
+            <div class="arrow">›</div>
+        </div>
+
+    </main>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+        <div class="nav-item active" onclick="changeTab(this,'Home')">
+            <div class="nav-icon">🏠</div>
+            <span>Home</span>
+        </div>
+
+        <a class="nav-item" href="takeattendance.html">
+            <div class="nav-icon">🗂️</div>
+            <span>Attendance</span>
+        </a>
+
+        <div class="nav-item" onclick="changeTab(this,'More')">
+            <div class="nav-icon">⚙️</div>
+            <span>More</span>
+        </div>
+    </nav>
+
+</div>
+
+<script>
+function openPage(page) {
+    alert(page + " clicked!");
+}
+
+function changeTab(element, tab) {
+    document.querySelectorAll('.nav-item').forEach(item => {
+        item.classList.remove('active');
+    });
+
+    element.classList.add('active');
+    console.log(tab + " selected");
+}
+</script>
+
+</body>
+</html>
