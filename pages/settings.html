@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>School Settings | Admin</title>
+<style>
+:root {
+    --bg: #eef2f6;
+    --surface: #ffffff;
+    --subtle: #f8fafc;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --accent: #1e3a8a;
+    --accent-dark: #172554;
+    --accent-soft: #eff6ff;
+    --success-bg: #ecfdf5;
+    --success-ink: #047857;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: "Inter", "Segoe UI", system-ui, sans-serif; }
+
+body {
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 20px 12px;
+}
+
+.app {
+    width: 100%;
+    max-width: 440px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+}
+
+.header {
+    height: 58px;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.back {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--subtle);
+    color: var(--ink);
+    text-decoration: none;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+}
+
+.header h2 { font-size: 16px; font-weight: 600; }
+.space { width: 36px; }
+
+.content {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.card {
+    background: var(--subtle);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.card-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.field label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.field input,
+.field select {
+    height: 42px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0 12px;
+    font-size: 13px;
+    background: var(--surface);
+    color: var(--ink);
+    outline: none;
+}
+
+.field input:focus,
+.field select:focus {
+    border-color: var(--accent);
+}
+
+.toggle-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 0;
+}
+
+.toggle-row strong {
+    display: block;
+    font-size: 13px;
+    color: var(--ink);
+}
+
+.toggle-row small {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.switch {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    inset: 0;
+    background: #cbd5e1;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.slider::before {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    left: 3px;
+    top: 3px;
+    background: #fff;
+    border-radius: 50%;
+    transition: 0.2s;
+}
+
+.switch input:checked + .slider {
+    background: var(--accent);
+}
+
+.switch input:checked + .slider::before {
+    transform: translateX(20px);
+}
+
+.save-btn {
+    height: 44px;
+    border: none;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.save-btn:hover { background: var(--accent-dark); }
+
+.status-msg {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--success-ink);
+    background: var(--success-bg);
+    border: 1px solid #a7f3d0;
+    border-radius: 10px;
+    padding: 10px 12px;
+    text-align: center;
+}
+
+@media (max-width: 480px) {
+    body { padding: 0; background: var(--surface); }
+    .app { max-width: none; min-height: 100vh; border: none; border-radius: 0; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+    <header class="header">
+        <a href="admindasbord.html" class="back" aria-label="Back to dashboard">&#8592;</a>
+        <h2>School Settings</h2>
+        <div class="space"></div>
+    </header>
+
+    <main class="content">
+        <form id="settingsForm" class="content" style="padding: 0;">
+            <section class="card">
+                <div class="card-title">General Information</div>
+
+                <div class="field">
+                    <label for="schoolName">School Name</label>
+                    <input id="schoolName" type="text" value="Ram  School">
+                </div>
+
+                <div class="field">
+                    <label for="sessionYear">Academic Session</label>
+                    <select id="sessionYear">
+                        <option value="2026-27" selected>2026-27</option>
+                        <option value="2027-28">2027-28</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="contactEmail">Admin Contact Email</label>
+                    <input id="contactEmail" type="email" value="admin@bmschool.edu.in">
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-title">Portal Preferences</div>
+
+                <div class="toggle-row">
+                    <div>
+                        <strong>Parent Attendance Alerts</strong>
+                        <small>Notify parents when a student is marked Absent</small>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="toggle-row">
+                    <div>
+                        <strong>Fee Receipt PDF Export</strong>
+                        <small>Allow parents to print fee receipts</small>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="toggle-row">
+                    <div>
+                        <strong>Maintenance Mode</strong>
+                        <small>Temporarily pause non-admin logins</small>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </section>
+
+            <button type="submit" class="save-btn">Save Settings</button>
+            <div id="savedMsg" class="status-msg" hidden>Settings saved for this session.</div>
+        </form>
+    </main>
+</div>
+
+<script>
+document.getElementById('settingsForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const msg = document.getElementById('savedMsg');
+    msg.hidden = false;
+});
+</script>
+</body>
+</html>
